@@ -10,23 +10,23 @@ class AuthController extends Controller
 {
     //
 
-    public function index(Request $request)
+    public function index(){
+        return view('home');
+    }
+
+    public function crud(Request $request)
     {
 
         $emp_data = [];
 
         if($request->isMethod('post')){
-            // echo $request->name;
-            // echo $request->salary;
-            // echo $request->dep;
-            // echo $request->des;
-            // echo $request->loc;
+        
 
             if($request->id){
                 $emp = Employee::findOrFail($request->id);
 
                 if(empty($emp)){
-                    return redirect('/')->with('error', 'Data failed successfully!');   
+                    return redirect(config('app.crud'))->with('error', 'Data failed successfully!');   
                 }
             }else{
                 $emp = new Employee();
@@ -42,10 +42,10 @@ class AuthController extends Controller
             $status = $emp->save();
 
             if($status){
-                return redirect('/')->with('success', 'Data saved successfully!');
+                return redirect(config('app.crud'))->with('success', 'Data saved successfully!');
                 
             }else{
-                return redirect('/')->with('error', 'Data failed successfully!');
+                return redirect(config('app.crud'))->with('error', 'Data failed successfully!');
             }
 
             $emp_data = Employee::all();
@@ -59,10 +59,10 @@ class AuthController extends Controller
             
                 if ($employee) {
                     $employee->delete();
-                    return redirect('/')->with('success', 'Data deleted successfully!');
+                    return redirect(config('app.crud'))->with('success', 'Data deleted successfully!');
                 }
             
-                return redirect('/')->with('error', 'Record not found!');
+                return redirect(config('app.crud'))->with('error', 'Record not found!');
             }
 
 
@@ -77,7 +77,7 @@ class AuthController extends Controller
 
         // dd($emp_edit_data);
 
-        return view('home',$response);
+        return view('crud',$response);
 
     }
 }

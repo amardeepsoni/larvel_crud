@@ -7,6 +7,11 @@ use App\Http\Controllers\AuthController;
 //     return view('home');
 // });
 
-############ Crud Routes ##############
+
+############ Home Routes #####################
 Route::get('/', [AuthController::class, 'index']);
-Route::post('/', [AuthController::class, 'index']);
+############ Crud Routes ##############
+Route::get('/crud', [AuthController::class, 'crud']);
+Route::post('/crud', [AuthController::class, 'crud']);
+
+
